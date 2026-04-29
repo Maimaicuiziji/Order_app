@@ -1,0 +1,19 @@
+// Prisma schema — Phase 1 占位骨架
+// MVP 用 SQLite；切到 PostgreSQL 时把 provider 改成 "postgresql"
+// 并把 .env 中 DATABASE_URL 换成 postgresql://user:password@host:5432/db
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// Phase 2 会把以下模型补全：User / Category / Product / Order / OrderItem / StoreConfig
+// 此处先放一个最小占位以便 prisma generate 能跑
+model HealthCheck {
+  id        Int      @id @default(autoincrement())
+  createdAt DateTime @default(now())
+}

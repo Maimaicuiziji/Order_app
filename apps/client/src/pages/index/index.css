@@ -1,0 +1,16 @@
+.index-page {
+  padding: 64px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+}
+.title {
+  font-size: 48px;
+  font-weight: 700;
+  color: #8b4513;
+}
+.subtitle {
+  font-size: 28px;
+  color: #6b5847;
+}

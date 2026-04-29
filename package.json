@@ -1,0 +1,24 @@
+{
+  "name": "order-app",
+  "private": true,
+  "version": "0.0.1",
+  "description": "Restaurant online ordering system (WeChat Mini Program + Web + Admin)",
+  "scripts": {
+    "dev:server": "pnpm --filter @order-app/server dev",
+    "dev:client:h5": "pnpm --filter @order-app/client dev:h5",
+    "dev:client:weapp": "pnpm --filter @order-app/client dev:weapp",
+    "dev:admin": "pnpm --filter @order-app/admin dev",
+    "build:server": "pnpm --filter @order-app/server build",
+    "build:admin": "pnpm --filter @order-app/admin build",
+    "prisma:generate": "pnpm --filter @order-app/server prisma:generate",
+    "prisma:migrate": "pnpm --filter @order-app/server prisma:migrate",
+    "prisma:seed": "pnpm --filter @order-app/server prisma:seed"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.4"
+  },
+  "packageManager": "pnpm@10.0.0",
+  "engines": {
+    "node": ">=18"
+  }
+}
