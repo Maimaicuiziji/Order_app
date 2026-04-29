@@ -1,0 +1,131 @@
+.cart-page {
+  min-height: 100vh;
+  background: #FFF8F0;
+  padding-bottom: 200px;
+}
+.cart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 32px;
+}
+.cart-title {
+  font-size: 36px;
+  font-weight: 700;
+  color: #8b4513;
+}
+.cart-clear {
+  font-size: 26px;
+  color: #b8a89a;
+}
+.cart-list {
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.cart-item {
+  background: #fff;
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  position: relative;
+}
+.cart-item-img {
+  width: 140px;
+  height: 140px;
+  border-radius: 12px;
+  background: #fdf6ee;
+}
+.cart-item-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.cart-item-name {
+  font-size: 28px;
+  font-weight: 600;
+  color: #3a2a1f;
+}
+.cart-item-spec {
+  font-size: 22px;
+  color: #8c7a6b;
+}
+.cart-item-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+}
+.cart-item-price {
+  font-size: 30px;
+  font-weight: 700;
+  color: #b8460e;
+}
+.cart-item-del {
+  position: absolute;
+  top: 8px;
+  right: 16px;
+  font-size: 36px;
+  color: #b8a89a;
+  padding: 4px 12px;
+}
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.stepper-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #fdf6ee;
+  color: #b8460e;
+  text-align: center;
+  line-height: 48px;
+  font-size: 32px;
+  font-weight: 700;
+}
+.stepper-val {
+  font-size: 26px;
+  min-width: 36px;
+  text-align: center;
+}
+.cart-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #fff;
+  padding: 20px 32px;
+  padding-bottom: calc(20px + env(safe-area-inset-bottom));
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 -4px 16px rgba(139, 69, 19, 0.08);
+}
+.bar-total-label {
+  display: block;
+  font-size: 22px;
+  color: #6b5847;
+}
+.bar-total {
+  display: block;
+  font-size: 36px;
+  font-weight: 800;
+  color: #b8460e;
+}
+.bar-cta {
+  background: #b8460e;
+  color: #fff;
+  padding: 24px 56px;
+  border-radius: 999px;
+  font-size: 30px;
+  font-weight: 700;
+}
+.bar-cta.disabled {
+  background: #d9c8b8;
+}

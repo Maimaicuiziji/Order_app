@@ -1,0 +1,10 @@
+.empty {
+  padding: 120px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.empty-text {
+  font-size: 28px;
+  color: #b8a89a;
+}

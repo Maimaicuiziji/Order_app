@@ -1,3 +1,4 @@
 export default {
-  navigationBarTitleText: '首页',
+  navigationBarTitleText: '点餐',
+  enablePullDownRefresh: true,
 };

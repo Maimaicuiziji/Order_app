@@ -1,0 +1,73 @@
+.orders-page {
+  min-height: 100vh;
+  background: #FFF8F0;
+  padding-bottom: 40px;
+}
+.filter-row {
+  display: flex;
+  gap: 32px;
+  padding: 24px 32px;
+  background: #fff;
+}
+.filter-item {
+  font-size: 28px;
+  color: #6b5847;
+  padding: 8px 0;
+}
+.filter-item.active {
+  color: #b8460e;
+  font-weight: 700;
+  border-bottom: 4px solid #b8460e;
+}
+.order-list {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.order-card {
+  background: #fff;
+  border-radius: 24px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.order-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.order-card-time {
+  font-size: 24px;
+  color: #b8a89a;
+}
+.order-card-status {
+  font-size: 28px;
+  font-weight: 700;
+}
+.order-card-items {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.order-card-item {
+  font-size: 28px;
+  color: #3a2a1f;
+}
+.order-card-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 12px;
+  border-top: 1rpx solid #f5ede4;
+}
+.order-card-fulfillment {
+  font-size: 24px;
+  color: #8c7a6b;
+}
+.order-card-total {
+  font-size: 32px;
+  font-weight: 700;
+  color: #b8460e;
+}
