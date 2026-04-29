@@ -1,6 +1,6 @@
-// Prisma schema — Phase 1 占位骨架
-// MVP 用 SQLite；切到 PostgreSQL 时把 provider 改成 "postgresql"
-// 并把 .env 中 DATABASE_URL 换成 postgresql://user:password@host:5432/db
+// Prisma schema — Phase 2
+// SQLite 不支持 Json 类型，所有 JSON 数据用 String 存储 + 在服务层序列化
+// 切到 PostgreSQL 时把 provider 改成 "postgresql" 并把 String JSON 字段改成 Json 类型即可
 
 generator client {
   provider = "prisma-client-js"
@@ -11,9 +11,97 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-// Phase 2 会把以下模型补全：User / Category / Product / Order / OrderItem / StoreConfig
-// 此处先放一个最小占位以便 prisma generate 能跑
-model HealthCheck {
-  id        Int      @id @default(autoincrement())
+// 角色：CUSTOMER（顾客）/ ADMIN（商家）
+model User {
+  id        String   @id @default(cuid())
+  phone     String?  @unique
+  username  String?  @unique // 仅 ADMIN 使用
+  password  String?           // bcrypt 哈希；仅 ADMIN 使用
+  nickname  String?
+  avatar    String?
+  addresses String   @default("[]") // JSON: Array<{ id, contact, phone, address }>
+  role      String   @default("CUSTOMER")
   createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  orders    Order[]
+}
+
+model Category {
+  id        String    @id @default(cuid())
+  name      String
+  sort      Int       @default(0)
+  active    Boolean   @default(true)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  products  Product[]
+}
+
+// 商品规格 specs 字段示例（JSON 字符串）：
+// [{"name":"辣度","required":true,"multi":false,"options":[
+//    {"label":"免辣"},{"label":"微辣"},{"label":"中辣"},{"label":"重辣"}]}]
+model Product {
+  id          String      @id @default(cuid())
+  categoryId  String
+  category    Category    @relation(fields: [categoryId], references: [id])
+  name        String
+  description String?
+  images      String      @default("[]") // JSON string array
+  price       Int         // 单位：分
+  sales       Int         @default(0)
+  active      Boolean     @default(true)
+  featured    Boolean     @default(false)
+  specs       String      @default("[]") // JSON SpecGroup[]
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+  orderItems  OrderItem[]
+
+  @@index([categoryId])
+  @@index([active])
+}
+
+// 订单状态：PENDING_PAYMENT / PREPARING / READY / DELIVERING / COMPLETED / CANCELLED
+// 取餐方式：PICK_UP / DELIVERY
+model Order {
+  id          String      @id @default(cuid())
+  userId      String
+  user        User        @relation(fields: [userId], references: [id])
+  status      String      @default("PENDING_PAYMENT")
+  fulfillment String
+  total       Int         // 单位：分
+  remark      String?
+  address     String?     // JSON 字符串：配送地址快照
+  paidAt      DateTime?
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+  items       OrderItem[]
+
+  @@index([userId])
+  @@index([status])
+  @@index([createdAt])
+}
+
+model OrderItem {
+  id        String  @id @default(cuid())
+  orderId   String
+  order     Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId String
+  product   Product @relation(fields: [productId], references: [id])
+  name      String  // 下单时的商品名快照
+  unitPrice Int     // 单价快照（分）
+  quantity  Int
+  spec      String  @default("{}") // JSON: { 规格组名: [选中标签...] }
+  subtotal  Int
+
+  @@index([orderId])
+}
+
+model StoreConfig {
+  id         String   @id @default("default")
+  name       String   @default("我的餐厅")
+  notice     String?
+  banners    String   @default("[]") // JSON: Array<string>
+  openHours  String   @default("[]") // JSON: Array<{ start: "09:00", end: "21:00" }>
+  pickupOn   Boolean  @default(true)
+  deliveryOn Boolean  @default(true)
+  updatedAt  DateTime @updatedAt
 }
